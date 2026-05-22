@@ -1,0 +1,40 @@
+bundle:
+  name: retail_pipeline
+  
+targets:
+  dev:
+    mode: development
+    workspace:
+      host: https://dbc-7474646491866973.cloud.databricks.com
+    variables:
+      catalog: retail_pipeline_dev
+    
+  staging:
+    mode: staging
+    workspace:
+      host: https://dbc-7474646491866973.cloud.databricks.com
+    variables:
+      catalog: retail_pipeline_staging
+    
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-7474646491866973.cloud.databricks.com
+    variables:
+      catalog: retail_pipeline
+      
+resources:
+  pipelines:
+    retail_pipeline:
+      name: retail_pipeline_${bundle.target}
+      target: ${var.catalog}
+      catalog: ${var.catalog}
+      channel: CURRENT
+      photon: true
+      serverless: true
+      libraries:
+        - file:
+            path: ./New Pipeline 2026-05-21 13:33/transformations/00_bronze/ingest_orders.sql
+        - file:
+            path: ./New Pipeline 2026-05-21 13:33/transformations/00_silver/clean_orders.sql
+      continuous: false
